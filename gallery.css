@@ -11,7 +11,7 @@ a[href],summary,button{touch-action:manipulation}
 img{-webkit-user-drag:none}
 .art{pointer-events:none}
 .art img{user-select:none}
-.opening{isolation:isolate;position:relative;overflow:hidden;background:var(--sand);min-height:clamp(640px,calc(100svh - var(--bar)),68vw);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:6.1vw var(--margin) 5vw;gap:10vw}
+.opening{isolation:isolate;position:relative;overflow:hidden;background:var(--sand);min-height:clamp(640px,calc(calc(var(--vh0,1svh) * 100) - var(--bar)),68vw);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:6.1vw var(--margin) 5vw;gap:10vw}
 .list-title,.featured{pointer-events:none;position:relative;z-index:1}
 .list-title a,.featured a{pointer-events:auto}
 .list-title h1{font-size:clamp(110px,10.8vw,245px);margin-bottom:1.1vw}
@@ -43,7 +43,7 @@ img{-webkit-user-drag:none}
 .year2{--size:16.5vw}
 .records li:nth-child(n+4) .entry:before{content:"";position:absolute;inset:0 var(--margin) auto;border-top:1px solid var(--sand)}
 
-.show-intro{background:var(--ink);color:var(--paper);padding:3.8vw var(--margin) 4.1vw;display:grid;grid-template-columns:52% 48%;align-items:center;min-height:min(calc(100svh - var(--bar)),68vw)}
+.show-intro{background:var(--ink);color:var(--paper);padding:3.8vw var(--margin) 4.1vw;display:grid;grid-template-columns:52% 48%;align-items:center;min-height:min(calc(calc(var(--vh0,1svh) * 100) - var(--bar)),68vw)}
 .show-title{grid-column:2;grid-row:1;z-index:1}
 .show-title h1{font-size:min(7vw,162px);line-height:1.27;letter-spacing:-.055em}
 .show-title h1>span{display:block;margin-left:6vw;white-space:nowrap}
@@ -56,7 +56,7 @@ img{-webkit-user-drag:none}
 .plate figcaption{margin:clamp(10px,1vw,16px) 0 0;text-align:center;line-height:1.6;font-size:var(--label)}
 .plate .arrow{margin-left:.5em}
 .plate:hover figcaption{text-decoration:underline;text-underline-offset:5px}
-.front{grid-column:1;grid-row:1;justify-self:center;--height:min(53vw,75svh,1150px)}
+.front{grid-column:1;grid-row:1;justify-self:center;--height:min(53vw,calc(var(--vh0,1svh) * 75),1150px)}
 .front figcaption{color:var(--sand)}
 .note-pair{display:grid;grid-template-columns:52% 48%;align-items:center;padding:10vw var(--margin) 7vw}
 .note-copy{padding-left:5vw}
@@ -83,9 +83,9 @@ blockquote{margin:0;font-size:clamp(32px,3.87vw,88px);line-height:1.52;letter-sp
 
 .backline{margin:1.5vw var(--margin) 0;color:var(--brown)}
 .backline .action{font-size:var(--label)}
-.art-focus{display:grid;grid-template-columns:58% 42%;align-items:center;padding:1vw var(--margin) 5.2vw;min-height:min(calc(100svh - var(--bar) - 60px),66vw)}
+.art-focus{display:grid;grid-template-columns:58% 42%;align-items:center;padding:1vw var(--margin) 5.2vw;min-height:min(calc(calc(var(--vh0,1svh) * 100) - var(--bar) - 60px),66vw)}
 .enlarge{justify-self:center;display:block;cursor:zoom-in}
-.enlarge .art{height:min(72svh,56vw,1150px)}
+.enlarge .art{height:min(calc(var(--vh0,1svh) * 72),56vw,1150px)}
 .art-data{padding-left:3vw}
 .art-data h1{font-size:clamp(42px,5.55vw,126px);line-height:1.27}
 .art-data h1 span{display:block;margin-left:4vw}
@@ -117,23 +117,23 @@ body:has(#viewer[open]){overflow:hidden}
 #minus,#plus{font-size:25px}#reset{margin-left:10px}
 .tools button:disabled{opacity:.5;cursor:default;text-decoration:none}
 @media(min-width:761px) and (max-width:1050px){
- .opening{min-height:clamp(545px,80svh,80vw)}
+ .opening{min-height:clamp(545px,calc(var(--vh0,1svh) * 80),80vw)}
  .entry{grid-template-columns:19% 36% 22% 19% 4%}
  .entry-name p{max-width:92%}
  .show-intro{padding-block:6vw}
  .where{margin-left:6vw}
  .art-data h1{font-size:5.6vw}.art-data{padding-left:1vw}
  .curved,.timber{padding-block:8vw}
- .front{--height:min(55vw,75svh)}
+ .front{--height:min(55vw,calc(var(--vh0,1svh) * 75))}
 }
 
 
 @media(max-width:760px){
  :root{--copy:16px;--label:15px}
- .opening{min-height:min(184vw,calc(100svh - var(--bar)));padding:8vw var(--margin) 7vw;gap:0}
+ .opening{min-height:min(184vw,calc(calc(var(--vh0,1svh) * 100) - var(--bar)));padding:8vw var(--margin) 7vw;gap:0}
  .list-title h1{font-size:17vw;margin-bottom:2.5vw}
  .period{font-size:7.4vw;gap:4vw}
- .cover-art{position:relative;width:min(74vw,38svh);margin:-1.5vw -17vw 4.5vw auto;right:0;top:0;transform:none}
+ .cover-art{position:relative;width:min(74vw,calc(var(--vh0,1svh) * 38));margin:-1.5vw -17vw 4.5vw auto;right:0;top:0;transform:none}
  .featured h2{font-size:7.5vw;letter-spacing:-.05em}
  .featured p{margin:4vw 0 1.6vw;line-height:1.72}
  .records{padding:9vw 0 12vw}
@@ -154,7 +154,7 @@ body:has(#viewer[open]){overflow:hidden}
  .show-title h1>span{margin-left:16vw}
  .where{margin:4.8vw 0 0 16vw;line-height:1.63}
  .where p+p{margin:.7vw 0 1vw}
- .front{--height:min(93vw,49svh);align-self:center}
+ .front{--height:min(93vw,calc(var(--vh0,1svh) * 49));align-self:center}
  .note-pair{display:flex;flex-direction:column;gap:10vw;padding:18vw var(--margin) 12vw}
  .note-copy{width:100%;padding-left:4.8vw}
  blockquote{font-size:8.1vw}
@@ -176,7 +176,7 @@ body:has(#viewer[open]){overflow:hidden}
  .backline{margin-top:1vw}
  .art-focus{display:flex;flex-direction:column;padding:5vw var(--margin) 11vw;gap:10vw;min-height:auto}
  .enlarge{align-self:center}
- .enlarge .art{height:min(49svh,99vw)}
+ .enlarge .art{height:min(calc(var(--vh0,1svh) * 49),99vw)}
  .art-data{padding-left:0;width:100%}
  .art-data h1,.art-data h1.secondary{font-size:9.2vw}
  .art-data h1 span{display:inline;margin-left:0;white-space:nowrap}
@@ -208,7 +208,7 @@ body:has(#viewer[open]){overflow:hidden}
  .show-title h1{font-size:6vw}
  .show-title h1>span,.where{margin-left:4vw}
  .art-focus{display:grid;grid-template-columns:46% 50%;gap:4%;padding-block:2vw 6vw}
- .enlarge .art{height:min(47vw,72svh)}
+ .enlarge .art{height:min(47vw,calc(var(--vh0,1svh) * 72))}
  .art-data h1,.art-data h1.secondary{font-size:5vw}
  .art-context{margin-top:2vw}
 }
@@ -220,7 +220,7 @@ body:has(#viewer[open]){overflow:hidden}
 @media(max-width:389px){.art-context{font-size:15px}}
 
 
-:root{--u:min(53vw,75svh,1150px)}
+:root{--u:min(53vw,calc(var(--vh0,1svh) * 75),1150px)}
 .front{--height:var(--u)}
 .note-pair .plate{--height:calc(var(--u)*.75)}              
 .note-pair{padding:8vw var(--margin) 6vw}
@@ -252,14 +252,14 @@ body:has(#viewer[open]){overflow:hidden}
 .year2{--size:21vw}
 .entry:is(.year1,.year4){padding-block:2.6vw}
 @media(min-width:761px) and (max-width:1050px){
- :root{--u:min(55vw,75svh)}
+ :root{--u:min(55vw,calc(var(--vh0,1svh) * 75))}
  .entry{grid-template-columns:19% 56% 21% 4%}
  .year3{--size:11vw}
  .curved{padding-inline:7vw}.timber{padding-inline:9vw}.extras{padding-inline:10vw}
 }
 @media(max-width:760px){
  
- :root{--u:min(125vw,62svh)}
+ :root{--u:min(125vw,calc(var(--vh0,1svh) * 62))}
  .front{--height:var(--u)}
  .note-pair{padding:15vw var(--margin) 10vw;gap:12vw}
  .note-pair .plate{--height:calc(var(--u)*.75);align-self:flex-end;margin-right:2vw}
@@ -285,7 +285,7 @@ body:has(#viewer[open]){overflow:hidden}
  .entry:is(.year1,.year4) .entry-name{grid-column:1/3}
 }
 @media(max-width:760px) and (orientation:landscape){
- :root{--u:min(50vw,80svh)}
+ :root{--u:min(50vw,calc(var(--vh0,1svh) * 80))}
  .pair{flex-direction:row}
 }
 
@@ -306,4 +306,17 @@ body:has(#viewer[open]){overflow:hidden}
  .extras .plate:first-child,.extras .plate:last-child{--height:min(calc(var(--u)*.55),calc((100vw - 13vw)/1.307));margin:0;align-self:flex-start}
  .extras .plate:last-child{margin-top:16vw}
  .plate figcaption{margin-top:8px}
+}
+
+
+#viewer .overview{position:absolute;bottom:12px;right:var(--margin);padding:8px;background:#f3efe8eb;box-shadow:0 0 0 1px #7a5a3d55;cursor:crosshair;touch-action:none;min-width:44px;min-height:44px}
+#viewer .overview .art{position:relative;left:auto;top:auto;pointer-events:none}
+.overview .art>span{position:absolute;border:1.5px solid var(--ink);box-shadow:inset 0 0 0 1px var(--paper),0 0 0 1px var(--paper)}
+@media(max-height:485px){#viewer .overview .art{max-width:calc(70px * var(--r))}}
+
+
+.records .entry[style] .art{height:var(--lh);max-width:none;grid-column:3/5;grid-row:1;justify-self:center}
+@media(max-width:760px){
+ .records .entry[style] .art{height:var(--lhm);grid-area:1/2/4/3;justify-self:end}
+ .cover-art{width:min(78vw,calc(var(--vh0,1svh) * 40));margin:-1.5vw -3vw 4.5vw auto}
 }
