@@ -320,3 +320,11 @@ body:has(#viewer[open]){overflow:hidden}
  .records .entry[style] .art{height:var(--lhm);grid-area:1/2/4/3;justify-self:end}
  .cover-art{width:min(78vw,calc(var(--vh0,1svh) * 40));margin:-1.5vw -3vw 4.5vw auto}
 }
+
+
+.note-copy .note-label{margin:0 0 1.6em;font-size:var(--label);font-weight:400;letter-spacing:.12em;color:var(--brown)}
+.note-text{max-width:30em;font-size:clamp(19px,1.42vw,27px);line-height:1.95;letter-spacing:-.02em}
+.note-text p{margin:0 0 1.15em}
+.note-text p:last-child{margin-bottom:0}
+.note-copy>p{margin-block:2.2em 0}
+@media(max-width:760px){.note-text{font-size:max(17px,4.5vw);line-height:1.9}.note-copy .note-label{margin-bottom:1.2em}}

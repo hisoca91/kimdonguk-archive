@@ -6,7 +6,9 @@ const clamp=t=>Math.min(1,Math.max(0,t)),smooth=t=>clamp(t)**3*(10+clamp(t)*(-15
 const paper=$('.room-fold .paper'),wall=$('.room-wall .wall'),head=$('.room-fold .heading'),pair=$('.room-fold .r2'),right=$('.room-fold .r3'),title=$('.room-wall .heading'),long=$('.room-wall .r2')
 let width,view,start,end,tall,small,bottom,phase=0,last=0,rate=0,lastInput=-1000,frame=0,dirty=true,hold=saving,frozen=false,ready=false
 let y=scrollY,mid=y,prevA=-1,prevB=-1,prevC=-1
-const cycle=36000
+
+let M={};try{M=JSON.parse(hero&&hero.dataset.motion||'{}')}catch(e){}
+const cycle=+M.cycle||36000,mp=M.pc||[.006,.026],mm=M.mobile||[.009,.035]
 const off=()=>reduce.matches||frozen
 const move=(el,x,y)=>{if(el)el.style.transform='translate3d('+x.toFixed(4)+'px,'+y.toFixed(4)+'px,0)'}
 function layout(){
@@ -20,7 +22,8 @@ function lens(){
 
  const u=(1-Math.cos(2*Math.PI*phase/cycle))*.5
  const s=off()?0:u*u*(3-2*u)
- move(tree,-width*(tall?.009:.006)*s,-width*(tall?.035:.026)*s)
+ const k=tall?mm:mp
+ move(tree,-width*k[0]*s,-width*k[1]*s)
 }
 function compose(){
  const still=off(),lead=view+y-start,garden=view+y-end

@@ -61,13 +61,13 @@ details{max-width:88%}summary{display:inline-flex;align-items:center;gap:14px;mi
 #nine>.art:nth-child(3){height:42%;left:50%;top:26%}
 #nine>.art:nth-child(4){height:90%;right:10%;top:-6%}
 #nine .facts p+p{color:inherit}
-#six{height:73vw;background:var(--ink);color:var(--paper);display:flex;align-items:center}
+#six{height:calc(var(--u,1vw)*73);background:var(--ink);color:var(--paper);display:flex;align-items:center}
 #six>.art{position:absolute;height:87%;left:12%}
-#six h3{position:absolute;right:9%;top:10%;display:flex;gap:2vw;align-items:flex-start;font-size:2.1vw;writing-mode:vertical-rl;letter-spacing:.14em}
-#six h3 span{font-size:12.8vw;letter-spacing:.03em;line-height:1.1;color:var(--sand)}
+#six h3{position:absolute;right:9%;top:10%;display:flex;gap:calc(var(--u,1vw)*2);align-items:flex-start;font-size:calc(var(--u,1vw)*2.1);writing-mode:vertical-rl;letter-spacing:.14em}
+#six h3 span{font-size:calc(var(--u,1vw)*12.8);letter-spacing:.03em;line-height:1.1;color:var(--sand)}
 #six>div{position:absolute;left:56%;bottom:11%}
 #six small,#six .facts p+p{color:var(--sand)}
-#six small{display:block;margin-top:2.2vw;font-size:clamp(13px,1vw,18px)}
+#six small{display:block;margin-top:calc(var(--u,1vw)*2.2);font-size:clamp(13px,calc(var(--u,1vw)*1),18px)}
 #history{padding:9vw var(--margin) 8vw}
 .years{display:grid;grid-template-columns:49% 1fr;gap:6%;margin-top:4vw}
 .index{display:flex;flex-direction:column}
@@ -92,7 +92,7 @@ time{font:500 4.4vw/1 var(--latin);letter-spacing:-.035em;font-variant-numeric:l
 .detail h1{font-size:4vw;margin-bottom:2vw}
 .detail p{margin-bottom:20px}.detail a{margin-top:2vw;color:var(--brown)}
 @media(min-width:761px) and (max-width:1050px){
-#ten{height:97vw}.tenText{top:12%}#nine{height:78vw}#six{height:84vw}
+#ten{height:97vw}.tenText{top:12%}#nine{height:78vw}#six{height:calc(var(--u,1vw)*84)}
 #six>div{left:54%}.preview article>div:last-child{margin:0;max-width:none}
 #artist h2,.birth{font-size:17px}.life>p{font-size:19px}
 }
@@ -121,10 +121,10 @@ time{font:500 4.4vw/1 var(--latin);letter-spacing:-.035em;font-variant-numeric:l
 #nine>.art:nth-child(4){height:85vw;right:6%;top:-7vw}
 #nine>.art:nth-child(3){height:49vw;left:auto;right:19%;top:auto;bottom:8%}
 #nine>.art:nth-child(2){width:49%;bottom:19%;left:4%}
-#six{height:max(183vw,710px)}
-#six>.art{height:106vw;top:6%;left:3%}
-#six h3{font-size:5vw;right:5%;top:12%;gap:3vw}
-#six h3 span{font-size:18vw}
+#six{height:max(calc(var(--u,1vw)*183),710px)}
+#six>.art{height:calc(var(--u,1vw)*106);top:6%;left:3%}
+#six h3{font-size:calc(var(--u,1vw)*5);right:5%;top:12%;gap:calc(var(--u,1vw)*3)}
+#six h3 span{font-size:calc(var(--u,1vw)*18)}
 #six>div{left:23%;bottom:7%;right:4%}
 #history{padding-block:16vw}
 .years{display:flex;flex-direction:column;gap:9vw;margin-top:9vw}
@@ -156,7 +156,7 @@ section:focus{outline:none}
 .mainhero .tree{right:2.6vw;width:61vw;top:min(-5vw,calc(89% - 63.14vw))}
 .mainhero h1{letter-spacing:.009em}
 .caption b{font-size:clamp(19px,1.38vw,26px)}
-.caption small,figcaption,.preview small,#six small{font-size:clamp(15px,1.12vw,20px);line-height:1.7}
+.caption small,figcaption,.preview small,#six small{font-size:clamp(15px,calc(var(--u,1vw)*1.12),20px);line-height:1.7}
 .caption small{display:block}
 @media(min-width:761px) and (max-aspect-ratio:10/7){
  .hero{min-height:0;max-height:79vw}
@@ -185,10 +185,10 @@ figcaption{margin-top:1vw}
 #nine>.art:nth-child(2){left:7.4%;width:36.5%;bottom:14.5%}
 #nine>.art:nth-child(3){height:45%;left:50.2%;top:28%}
 #nine>.art:nth-child(4){height:89%;right:9%;top:-6.5%}
-#six h3{right:11.4%;top:11%;gap:2.1vw;font-size:clamp(23px,2vw,42px)}
-#six h3 span{font-size:11.55vw;letter-spacing:.065em;line-height:1.12}
+#six h3{right:11.4%;top:11%;gap:calc(var(--u,1vw)*2.1);font-size:clamp(23px,calc(var(--u,1vw)*2),42px)}
+#six h3 span{font-size:calc(var(--u,1vw)*11.55);letter-spacing:.065em;line-height:1.12}
 #six>div{left:57.2%;bottom:12%}
-#six small{margin-top:1.6vw}
+#six small{margin-top:calc(var(--u,1vw)*1.6)}
 .facts a{gap:11px}
 #six .facts p+p,#six small{color:var(--sand)}
 
@@ -245,10 +245,10 @@ figcaption{margin-top:1vw}
  #nine>.art:nth-child(2){width:48%;bottom:19%;left:5.6%}
  #nine>.art:nth-child(3){height:48vw;left:auto;right:18%;top:auto;bottom:8.8%}
  #nine>.art:nth-child(4){height:84vw;right:6%;top:-7vw}
- #six h3{font-size:5vw;right:7%;top:13%;gap:3.8vw}
- #six h3 span{font-size:16.7vw;line-height:1.1}
+ #six h3{font-size:calc(var(--u,1vw)*5);right:7%;top:13%;gap:calc(var(--u,1vw)*3.8)}
+ #six h3 span{font-size:calc(var(--u,1vw)*16.7);line-height:1.1}
  #six>div{left:22%;bottom:7%;right:4%}
- #six small{margin-top:3vw;font-size:14px}
+ #six small{margin-top:calc(var(--u,1vw)*3);font-size:14px}
  #history{padding-block:15vw 16vw}
  .years{gap:10vw}
  .index button{min-height:48px}
