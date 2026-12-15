@@ -167,3 +167,10 @@ html:has(#viewer[open]) header.site{visibility:hidden}
 
 
 .index button[aria-pressed=true]:before{content:none!important;display:none!important}
+
+
+header.site .menu:active,header.site .menu[aria-expanded=true]{opacity:1;color:var(--ink)}
+header.site .menu:active .menu-label{text-decoration:underline;text-underline-offset:5px}
+.room-fold .print:has(.edition-print),.cover-art:has(.edition-print) .art{filter:drop-shadow(.2vw .63vw .61vw rgba(74,43,18,.105))}
+.room-wall .print:has(.edition-print){filter:drop-shadow(.3vw .67vw .68vw rgba(0,0,0,.30))}
+#six .art:has(.edition-print){filter:drop-shadow(.27vw .6vw .68vw rgba(0,0,0,.2))}
