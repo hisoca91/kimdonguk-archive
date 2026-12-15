@@ -361,3 +361,6 @@ body:has(#viewer[open]){overflow:hidden}
 .note-copy .note-label{font-size:clamp(24px,2vw,36px);letter-spacing:.08em;margin-bottom:1.2em}
 .note-text{font-size:clamp(17px,1.25vw,23px);line-height:2}
 @media(max-width:760px){.note-copy .note-label{font-size:23px;margin-bottom:1em}.note-text{font-size:max(16px,4.1vw);line-height:1.95}}
+
+
+@media(max-width:760px){.spread.m-row>.plate{min-width:0}.spread.m-row figcaption{contain:inline-size;font-size:14px;line-height:1.5}.spread.m-row .i-art .i-title,.spread.m-row figcaption .i-title{display:inline}.spread.m-row .i-title:after{margin-left:.3em}}
