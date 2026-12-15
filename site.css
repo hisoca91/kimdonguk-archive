@@ -174,3 +174,43 @@ header.site .menu:active .menu-label{text-decoration:underline;text-underline-of
 .room-fold .print:has(.edition-print),.cover-art:has(.edition-print) .art{filter:drop-shadow(.2vw .63vw .61vw rgba(74,43,18,.105))}
 .room-wall .print:has(.edition-print){filter:drop-shadow(.3vw .67vw .68vw rgba(0,0,0,.30))}
 #six .art:has(.edition-print){filter:drop-shadow(.27vw .6vw .68vw rgba(0,0,0,.2))}
+#artist{grid-template-columns:4% 51% 1fr;gap:4%;padding-block:8vw;align-items:center}
+#artist .portrait,#artist .life{padding:0;margin:0;width:auto}
+#artist .portrait img{height:auto;width:100%;object-fit:contain}
+#artist h2{align-self:start}
+#artist .life>p{font-size:clamp(18px,1.55vw,31px);margin:1.6vw 0;line-height:1.8}
+#shows .closing-room{background:#f3efe8;color:#2e2a25;display:grid;grid-template-columns:48% 1fr;column-gap:7%;padding:8vw 9vw 6vw;align-items:center}
+#shows .closing-room>.art{grid-row:1/3;justify-self:center;height:min(46vw,655px,calc(36vw / var(--r)));position:relative}
+#shows .closing-room h3{font-size:clamp(42px,6vw,120px);align-self:end;overflow-wrap:anywhere}
+#shows .closing-room h3 span{display:block;font-size:.54em;letter-spacing:.1em;color:#7a5a3d;margin-top:.25em}
+.closing-room>div{align-self:start;margin-top:3vw}
+#shows .closing-room .facts{position:static;color:inherit}
+.all-shows{text-align:right;margin:0 var(--margin);padding:3vw 0 6vw;border-top:1px solid #d0c0a7}
+.all-shows a{font-size:clamp(19px,2vw,36px)}
+.opening.archive-intro{min-height:0;background:#f3efe8;padding:5vw var(--margin);gap:2vw}
+.records{padding-top:0}
+.records li .entry,.records li .entry:hover{background:#f3efe8;color:#2e2a25;padding-block:3.4vw}
+.records li .entry:before{content:'';position:absolute;inset:0 var(--margin) auto;border-top:1px solid #d0c0a7}
+.records .entry .entry-name p,.records .entry .i-go{color:#7a5a3d;border-color:#b7a48e}
+.records li .entry .entry-name{grid-column:2}
+.records .entry .art{height:min(var(--lh),22vw,calc(18vw / var(--r)));max-width:none}
+@media(max-width:760px){
+#artist{display:flex;flex-direction:column;align-items:stretch;padding:12vw var(--margin);gap:6vw}
+#artist h2{position:static;writing-mode:horizontal-tb;font-size:22px;letter-spacing:-.04em}
+#artist .portrait{margin-inline:calc(-1 * var(--margin))}
+#artist .portrait figcaption{margin-left:var(--margin)}
+#artist .birth{margin-top:0}
+#artist .life>p{margin:6vw 0 4vw}
+#shows .closing-room{grid-template-columns:45% 1fr;padding:17vw 5vw 12vw;column-gap:5%}
+#shows .closing-room>.art{height:min(76vw,calc(40vw / var(--r)))}
+#shows .closing-room h3{font-size:9.3vw}
+#shows .closing-room .facts{font-size:clamp(14px,3.5vw,19px)}
+#shows .closing-room>div{margin-top:6vw}
+.all-shows{padding:7vw 0 12vw}
+.opening.archive-intro{padding-block:10vw}
+.records li .entry{padding-block:8vw}
+.records li .entry .entry-name{grid-column:1}
+.records .entry .art{height:min(var(--lhm),44vw,calc(26vw / var(--r)))}
+}
+
+.enlarge .art[style*="--native"]{max-height:min(var(--native),calc(86vw / var(--r)))}.plate .art[style*="--native"]{height:min(var(--height),var(--native),calc(86vw / var(--r)));width:auto;aspect-ratio:var(--ratio)}
