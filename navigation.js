@@ -28,4 +28,6 @@ for (const event of ['pointerdown','focusin']) document.addEventListener(event,e
 narrow.addEventListener('change',()=>setMenu(false));
 setMenu(false);
 
-
+;(()=>{const root=document.documentElement;let on=null,raf=0
+ const check=()=>{raf=0;const v=scrollY>24;if(v!==on){on=v;root.classList.toggle('compact',v)}}
+ addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(check)},{passive:true});check()})()

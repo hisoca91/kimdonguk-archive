@@ -328,3 +328,23 @@ body:has(#viewer[open]){overflow:hidden}
 .note-text p:last-child{margin-bottom:0}
 .note-copy>p{margin-block:2.2em 0}
 @media(max-width:760px){.note-text{font-size:max(17px,4.5vw);line-height:1.9}.note-copy .note-label{margin-bottom:1.2em}}
+
+
+.spread{display:flex;align-items:flex-end;gap:6vw;padding:0 var(--margin);margin:0 0 9vw}
+.spread:first-child{margin-top:6vw}
+.spread.a-start{justify-content:flex-start;padding-left:calc(var(--margin) + 7.4vw)}
+.spread.a-end{justify-content:flex-end;padding-right:calc(var(--margin) + 7.4vw)}
+.spread .plate{--height:min(var(--rh),calc(var(--vh0,1svh) * 78))}
+.spread .plate figcaption,.pair .plate figcaption,.note-pair .plate figcaption{text-align:left}
+@media(max-width:760px){
+ .spread{gap:5vw;margin:0 0 15vw;padding:0 var(--margin)}
+ .spread.a-start,.spread.a-end{padding:0 var(--margin)}
+ .spread:first-child{margin-top:10vw}
+ .spread .plate{--height:min(var(--hm),calc(var(--vh0,1svh) * 70))}
+ .spread.m-row{justify-content:center}
+ .spread.m-stack{flex-direction:column;align-items:stretch;gap:13vw}
+ .spread.m-stack .plate{align-self:var(--am)}
+}
+.spread .plate{flex:none;max-width:none}
+.spread .plate figure{max-width:none}
+.spread .plate .art{width:calc(var(--height) * var(--r));max-height:none}
