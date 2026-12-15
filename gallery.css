@@ -350,10 +350,14 @@ body:has(#viewer[open]){overflow:hidden}
 .spread .plate .art{width:calc(var(--height) * var(--r));max-height:none}
 
 
-.note-copy>.note-kind{margin:-.4em 0 1.9em;font-size:var(--label);color:var(--brown);letter-spacing:.01em}
 .note-text{word-break:keep-all}
 .note-text .note-title{margin:0 0 1.2em;font-size:1em;font-weight:500;letter-spacing:.04em}
 .note-text.verse p{margin:0 0 1.6em}
 .note-copy>.note-sign{margin-block:2.2em 0}
 .note-copy>.note-source{margin-block:.9em 0;font-size:var(--label);color:var(--brown)}
 .note-source a{color:inherit;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+
+
+.note-copy .note-label{font-size:clamp(24px,2vw,36px);letter-spacing:.08em;margin-bottom:1.2em}
+.note-text{font-size:clamp(17px,1.25vw,23px);line-height:2}
+@media(max-width:760px){.note-copy .note-label{font-size:23px;margin-bottom:1em}.note-text{font-size:max(16px,4.1vw);line-height:1.95}}
