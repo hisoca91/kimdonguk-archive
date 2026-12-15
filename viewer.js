@@ -4,28 +4,6 @@ const viewer=$('#viewer'),canvas=$('.canvas'),output=$('output'),current=$('.enl
 const object=$('.enlarge .art').cloneNode(true);
 canvas.append(object);let scale=1,x=0,y=0,fitW=1,fitH=1,limit=4;
 const clamp=(z,a,b)=>Math.max(a,Math.min(z,b));
-
-const map=document.createElement('div'),mini=object.cloneNode(true),rect=document.createElement('span')
-map.className='overview';map.hidden=true;map.setAttribute('aria-hidden','true')
-mini.querySelector('img').alt='';mini.querySelector('img').removeAttribute('fetchpriority')
-mini.append(rect);map.append(mini);canvas.append(map)
-function syncMap(){
- map.hidden=scale<=1
- if(map.hidden)return
- const w=fitW*scale,h=fitH*scale,a=Math.min(1,canvas.clientWidth/w),b=Math.min(1,canvas.clientHeight/h)
- mini.style.width=Math.min(innerWidth<600?66:112,(innerWidth<600?96:156)*w/h)+'px'
- Object.assign(rect.style,{width:a*100+'%',height:b*100+'%',left:((1-a)/2-x/w)*100+'%',top:((1-b)/2-y/h)*100+'%'})
-}
-function track(e){
- const r=mini.getBoundingClientRect()
- x=(.5-(e.clientX-r.left)/r.width)*fitW*scale
- y=(.5-(e.clientY-r.top)/r.height)*fitH*scale
- draw()
-}
-map.onpointerdown=e=>{e.stopPropagation();map.setPointerCapture(e.pointerId);track(e)}
-map.onpointermove=e=>{if(map.hasPointerCapture(e.pointerId)){e.stopPropagation();track(e)}}
-map.onpointerup=e=>e.stopPropagation()
-
 function draw(){
  const dx=Math.max(0,(fitW*scale-canvas.clientWidth)/2),dy=Math.max(0,(fitH*scale-canvas.clientHeight)/2);
  x=clamp(x,-dx,dx);y=clamp(y,-dy,dy);
@@ -33,7 +11,7 @@ function draw(){
  const percent=Math.round(scale*100)+'%';
  if(output.value!==percent)output.value=percent;
  $('#minus').disabled=scale<=1;$('#plus').disabled=scale>=limit-.001;
- canvas.toggleAttribute('data-enlarged',scale>1);syncMap()
+ canvas.toggleAttribute('data-enlarged',scale>1);
 }
 let lastSize=''; function reset(){lastSize=canvas.clientWidth+'x'+canvas.clientHeight;
  scale=1;x=y=0;
@@ -52,13 +30,8 @@ function zoom(target,p={x:0,y:0}){
  x=p.x+(x-p.x)*next/scale;y=p.y+(y-p.y)*next/scale;
  scale=next;draw();
 }
-function openViewer(e){
+function openViewer(){
  const img=object.firstElementChild;img.removeAttribute('srcset');img.src=current.large;img.loading='eager';viewer.showModal();reset();
- if(e.currentTarget.matches('.enlarge')&&e.detail){
- const b=e.currentTarget.querySelector('.art').getBoundingClientRect()
- const ratio=Math.min(limit,2)
- scale=ratio;x=(.5-(e.clientX-b.left)/b.width)*fitW*scale;y=(.5-(e.clientY-b.top)/b.height)*fitH*scale;draw()
- }
 }
 for(const button of document.querySelectorAll('.enlarge,.zoom-open'))button.onclick=openViewer;
 $('#close').onclick=()=>viewer.close();

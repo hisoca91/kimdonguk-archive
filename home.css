@@ -17,7 +17,7 @@ header{position:relative;z-index:3;justify-content:space-between;height:var(--ba
 .italic{font:italic 500 1em/.95 var(--latin);letter-spacing:-.04em}
 nav{gap:3.3vw}
 nav a,.brand{min-height:44px;min-width:44px;justify-content:center;white-space:pre}
-.hero{position:relative;height:calc(var(--vh0,1svh) * 100);min-height:660px;max-height:82vw;overflow:hidden}
+.hero{position:relative;height:100svh;min-height:660px;max-height:82vw;overflow:hidden}
 .stage{position:relative;height:calc(100% - var(--bar));overflow:hidden;isolation:isolate}
 .name,.tree,.caption{position:absolute}
 .name{left:var(--margin);top:46%;transform:translateY(-50%);z-index:1}
@@ -88,7 +88,7 @@ time{font:500 4.4vw/1 var(--latin);letter-spacing:-.035em;font-variant-numeric:l
 
 .detail{display:flex;align-items:center;padding:2vw var(--margin) 5vw;gap:10vw}
 .detail figure{width:45%;display:grid;place-items:center}
-.detail .art{height:min(65vw,calc(var(--vh0,1svh) * 77))}
+.detail .art{height:min(65vw,77svh)}
 .detail h1{font-size:4vw;margin-bottom:2vw}
 .detail p{margin-bottom:20px}.detail a{margin-top:2vw;color:var(--brown)}
 @media(min-width:761px) and (max-width:1050px){
@@ -136,7 +136,7 @@ time{font-size:8.4vw}.index button[aria-pressed=true]{text-decoration:underline;
 
 
 .detail{flex-direction:column;align-items:flex-start;gap:8vw;padding:5vw var(--margin) 10vw}
-.detail figure{width:100%}.detail .art{height:min(119vw,calc(var(--vh0,1svh) * 60))}.detail h1{font-size:9vw;margin-bottom:7vw}
+.detail figure{width:100%}.detail .art{height:min(119vw,60svh)}.detail h1{font-size:9vw;margin-bottom:7vw}
 }
 
 
@@ -193,7 +193,7 @@ figcaption{margin-top:1vw}
 #six .facts p+p,#six small{color:var(--sand)}
 
 #history{padding-block:8vw}
-.years{scroll-margin-top:clamp(20px,calc(var(--vh0,1svh) * 4),58px)}
+.years{scroll-margin-top:clamp(20px,4svh,58px)}
 .index button{min-height:44px}
 .index button[aria-pressed=true]{text-decoration:none}
 .index button[aria-pressed=true] time{color:var(--brown);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.12em;text-decoration-skip-ink:none}
@@ -224,10 +224,10 @@ figcaption{margin-top:1vw}
  .menu[aria-expanded=true]:after{border-bottom:none;height:0}
  #global{position:absolute;left:0;right:0;top:100%;background:var(--paper);display:grid;gap:4px;padding:6px var(--margin) 24px;border-bottom:1px solid var(--sand);font-size:24px}
  #global a{justify-content:flex-start;min-height:49px}
- .hero{height:calc(var(--vh0,1svh) * 100);max-height:221vw;min-height:555px}
- .mainhero .tree{width:min(125vw,calc(var(--vh0,1svh) * 62));top:auto;right:16.5%;bottom:clamp(90px,11.4%,110px)}
+ .hero{height:100svh;max-height:221vw;min-height:555px}
+ .mainhero .tree{width:min(125vw,62svh);top:auto;right:16.5%;bottom:clamp(90px,11.4%,110px)}
  .mainhero .name{top:auto;bottom:clamp(142px,27.5%,280px);transform:none;right:6vw;left:auto}
- .mainhero h1{font-size:min(15.7vw,calc(var(--vh0,1svh) * 8.85));writing-mode:vertical-rl;letter-spacing:.065em}
+ .mainhero h1{font-size:min(15.7vw,8.85svh);writing-mode:vertical-rl;letter-spacing:.065em}
  .mainhero .name p{writing-mode:vertical-rl;position:absolute;right:110%;bottom:5%;font-size:16px;letter-spacing:.12em;margin:0}
  .mainhero .caption{bottom:2.6%;top:auto;right:var(--margin);left:auto;text-align:right}
  .caption b{font-size:18px}.caption small{font-size:15px}
@@ -300,7 +300,7 @@ figcaption{margin-top:1vw}
  .mainhero .caption small{font-size:13px}
  .mainhero .tree{width:57vw}
 }
-@media(max-height:360px){#global{max-height:calc(calc(var(--vh0,1svh) * 100) - var(--bar));overflow:auto}}
+@media(max-height:360px){#global{max-height:calc(100svh - var(--bar));overflow:auto}}
 
 
 @media(min-width:2169px){
@@ -314,17 +314,3 @@ figcaption{margin-top:1vw}
 .menu{-webkit-tap-highlight-color:transparent}
 .menu:active{text-decoration:underline;text-underline-offset:.3em}
 
-
-
-@media (max-width:760px) and (orientation:portrait){
- .mainhero{height:calc(var(--vh0,1svh) * 100);max-height:none;min-height:480px}
- .mainhero .stage{--sw:100vw;--sh:calc(var(--vh0,1svh) * 100 - var(--bar));--cap:78px;
-  --pw:min(var(--sw),calc((var(--sh) - var(--cap)) * .5858));--ph:calc(var(--pw) / .5858);
-  --px:calc((var(--sw) - var(--pw)) / 2);--py:calc((var(--sh) - var(--cap) - var(--ph)) * .5)}
- .mainhero .tree{width:calc(var(--pw) * 1.25);left:calc(var(--px) - var(--pw) * .415);top:calc(var(--py) - var(--ph) * .2748);right:auto;bottom:auto;height:auto}
- .mainhero .name{right:calc(var(--px) + var(--pw) * .06);top:calc(var(--py) + var(--ph) * .5208);bottom:auto;left:auto;transform:none}
- .mainhero h1{font-size:calc(var(--pw) * .157)}
- .mainhero .name p{font-size:max(12px,calc(var(--pw) * .041))}
- .mainhero .caption{right:calc(var(--px) + var(--pw) * .056);bottom:14px;top:auto;left:auto;max-width:none;text-align:right}
- .mainhero .caption small{white-space:nowrap}
-}
