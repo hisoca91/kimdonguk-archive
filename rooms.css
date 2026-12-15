@@ -155,7 +155,7 @@ html.modal{overflow:hidden}
  .poster{--fold:clamp(320px,calc(var(--vh0,1vh)*100),78vw)}
  .signature{top:31%}.signature h1{font-size:min(11vw,calc(var(--fold)*.19))}
  .signature p{font-size:15px;margin-top:.5em}
- .bough{width:min(54vw,calc(var(--fold)*.92));right:5vw}
+ .bough{width:min(54vw,calc(var(--fold)*.88));right:5vw;bottom:calc(var(--fold)*-.18)}
  .credit{bottom:1vw}.sub{font-size:13px}
 }
 @media(min-width:610px) and (max-width:930px) and (orientation:landscape){
