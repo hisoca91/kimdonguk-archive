@@ -113,3 +113,9 @@
 }
 .m-date time,.m-year time{font:inherit;letter-spacing:inherit}
 @media(max-width:760px){.m-lead-art{width:min(56vw,calc(52vh * var(--r,1)))}}
+
+.m-lead:has(.m-lead-art.wide){grid-template-columns:minmax(0,1fr) minmax(0,4.2fr) minmax(0,4.8fr)}
+.m-lead-art img{display:block;width:100%;height:auto}
+.m-lead-art.wide{width:100%}
+@media(max-width:1100px){.m-lead:has(.m-lead-art.wide){grid-template-columns:minmax(0,1fr)}.m-lead:has(.m-lead-art.wide) .m-lead-art{grid-column:1;margin-top:40px}}
+@media(max-width:760px){.m-lead-art.wide{width:100%}}
